@@ -65,6 +65,7 @@ const CustomTooltip: React.FC<CustomTooltipProps> = ({
               <Button
                 onClick={primaryProps.onClick}
                 aria-label={primaryProps['aria-label']}
+                data-action={primaryProps['data-action']}
                 size="sm"
                 className={styles.buttonnext}
               >

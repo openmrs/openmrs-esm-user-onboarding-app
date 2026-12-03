@@ -117,6 +117,25 @@ describe('Onboarding tour', () => {
     await expectStep('Step one content', '1 of 3');
   });
 
+  it('moves keyboard focus to the primary button and keeps Tab inside the step', async () => {
+    const user = userEvent.setup();
+    ['step-one', 'step-two', 'step-three'].forEach(addTarget);
+    const pageButton = document.createElement('button');
+    pageButton.textContent = 'Page button';
+    document.body.appendChild(pageButton);
+    render(<RootComponent />);
+    pageButton.focus();
+
+    startTour();
+    await expectStep('Step one content', '1 of 3');
+
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus());
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Skip' })).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus();
+  });
+
   it("waits for the first step's target to appear before showing the tour", async () => {
     ['step-two', 'step-three'].forEach(addTarget);
     render(<RootComponent />);
